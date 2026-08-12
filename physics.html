@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <title>পাঠ ২: মাধ্যাকর্ষণ এবং জ্যাম্পিং</title>
+  <style>
+    body {
+      margin: 0;
+      background: #111;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      color: #fff;
+      font-family: sans-serif;
+    }
+    canvas {
+      border: 2px solid #fff;
+      background: #222;
+    }
+    p {
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+  <h2>পাঠ ২: ত্বরণ ও মাধ্যাকর্ষণ (Gravity)</h2>
+  <canvas id="gameCanvas" width="800" height="400"></canvas>
+  <p>লাফ দিতে <strong>SPACEBAR</strong> অথবা <strong>UP ARROW</strong> চাপুন!</p>
+
+  <script>
+    const canvas = document.getElementById('gameCanvas');
+    const ctx = canvas.getContext('2d');
+
+    // মাটির উচ্চতা নির্ধারণ
+    const groundY = 350;
+
+    // বলটির ফিজিক্স প্রপার্টি
+    const ball = {
+      x: 100,
+      y: groundY - 20,
+      radius: 20,
+      vx: 8,         // ডানে-বামে যাওয়ার বেগ
+      vy: 0,         // উপরে-নিচে যাওয়ার বেগ (শুরুতে ০)
+      gravity: 0.5,  // মাধ্যাকর্ষণ ত্বরণ
+      jumpForce: -12, // লাফ দেওয়ার বল (ঋণাত্মক কারণ উপরে যাবে)
+      isGrounded: false
+    };
+
+    // কিবোর্ড ইভেন্ট (লাফানোর জন্য)
+    window.addEventListener('keydown', (e) => {
+      if ((e.code === 'Space' || e.code === 'ArrowUp') && ball.isGrounded) {
+        ball.vy = ball.jumpForce; // লাফানোর বেগ প্রয়োগ
+        ball.isGrounded = false;
+      }
+    });
+
+    // ১. ফিজিক্স আপডেট
+    function update() {
+      // ডানে-বামে মুভমেন্ট
+      ball.x += ball.vx;
+
+      // ওয়ালে ধাক্কা খেলে উল্টো দিকে ফিরবে
+      if (ball.x + ball.radius > canvas.width || ball.x - ball.radius < 0) {
+        ball.vx *= -1;
+      }
+
+      // মাধ্যাকর্ষণ প্রয়োগ (বেগ বাড়ানো)
+      ball.vy += ball.gravity;
+
+      // অবস্থান পরিবর্তন
+      ball.y += ball.vy;
+
+      // মাটির সাথে কলিশন/ধাক্কা চেক
+      if (ball.y + ball.radius >= groundY) {
+        ball.y = groundY - ball.radius; // মাটিতে আটকে রাখা
+        ball.vy = 0;                    // পড়ার বেগ থামিয়ে দেওয়া
+        ball.isGrounded = true;         // আবার লাফ দেওয়ার জন্য প্রস্তুত
+      }
+    }
+
+    // ২. গ্রাফিক্স আঁকা
+    function draw() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      // মাটি আঁকা
+      ctx.fillStyle = '#44bd32';
+      ctx.fillRect(0, groundY, canvas.width, canvas.height - groundY);
+
+      // বল আঁকা
+      ctx.beginPath();
+      ctx.arc(ball.x, ball.y, ball.radius, 0, Math.PI * 2);
+      ctx.fillStyle = '#fbc531';
+      ctx.fill();
+      ctx.closePath();
+    }
+
+    // মেইন গেম লুপ
+    function gameLoop() {
+      update();
+      draw();
+      requestAnimationFrame(gameLoop);
+    }
+
+    gameLoop();
+  </script>
+</body>
+</html>

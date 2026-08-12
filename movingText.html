@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+        }
+        p{
+            display: inline-block;
+            position: fixed ; 
+            top: 0;
+            left: 0;
+            background: brown;
+            padding: 4px 10px ;
+            border-radius: 8px ;
+            cursor: pointer;
+            color: white;
+            font-size: 26px;
+            text-align-last: center;
+        }
+    </style>
+</head>
+<body>
+    <p id="element">hallo code </p>
+    <script>
+        const element = document.getElementById('element')
+
+        let newX = 0 ; let  newY = 0 ;  let starX = 0 ; let starY = 0 ; 
+
+        element.addEventListener('click', (e)=>{
+            element.contentEditable = true ;
+        })
+        element.addEventListener('mousedown',(e)=>{
+            starX = e.clientX - element.offsetLeft 
+            starY = e.clientY - element.offsetTop 
+            document.addEventListener('mousemove' , mouseMove)
+            document.addEventListener('mouseup' , mouseUp)            
+    })
+
+    function mouseMove(e){
+
+        
+        newX = e.clientX - starX 
+        newY = e.clientY - starY
+
+        element.style.left = newX + 'px'
+        element.style.top  = newY + "px"
+    }
+    
+    function mouseUp(e){
+     document.removeEventListener('mousemove' , mouseMove)
+    }
+        
+
+    </script>
+</body>
+</html>
