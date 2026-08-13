@@ -11,6 +11,8 @@ cardlist.addEventListener('click', (e)=>{
    
 })
 
+
+
 function createBox(e){
     const elem = e.target
     const BgColor  = elem.dataset.color 
@@ -19,10 +21,12 @@ function createBox(e){
 
     const boxElem = document.createElement('div')
         boxElem.tabIndex = 0
-    boxElem.spellcheck = false
-    boxElem.classList.add('box')
+        boxElem.spellcheck = false
+        boxElem.classList.add('box')
+        boxElem.style.overflow = "auto"
         boxElem.style.background = BgColor
         boxElem.style.resize = "both"
+        boxElem.style.boxShadow = 'rgba(17, 12, 46, 0.15) 0px 48px 100px 0px'
     // boxElem.textContent = e.target.textContent
 
     const headline = document.createElement('div')
@@ -52,6 +56,10 @@ function checker(e){
 
     elem.addEventListener('mousedown' , selectFunc)
 }
+
+
+
+
 function selectFunc(e){
     const elem = e.target
     elem.focus()
@@ -66,12 +74,15 @@ function selectFunc(e){
         // document.addEventListener('mouseup' , unselectFunc)
 }
 
+
+
+
 function saveData(){
     const boxs = document.querySelectorAll('.box')
     const boxData = [];
     boxs.forEach((box)=>{
-        const content = document.querySelectorAll('.content').textContent
-        const headline = document.querySelectorAll('.headline').textContent
+        const content = box.querySelector('.content').textContent
+        const headline = box.querySelector('.headline').textContent
         const bgcolor = box.style.background
         const width = box.style.width
         const height = box.style.height
@@ -93,13 +104,16 @@ function loadData(){
            const boxElem = document.createElement('div')
            boxElem.classList.add('box')
            boxElem.tabIndex = 0 
+           boxElem.style.width = element.width
+           boxElem.style.height = element.height
            boxElem.contentEditable = true 
            boxElem.spellcheck = false  ;
-           boxElem.resize = 'both' ;
+           boxElem.style.resize = 'both' ;
            boxElem.style.background = element.bgcolor 
 
     const headline = document.createElement('div')
     headline.classList.add('headline')
+        headline.textContent = element.headline
         headline.contentEditable = true
         headline.style.background = element.background
         headline.style.filter = 'grayscale(70%)'
@@ -107,9 +121,14 @@ function loadData(){
     const content = document.createElement('div')
     content.contentEditable = true
     content.classList.add('content')
+    content.textContent = element.content
     
     boxElem.appendChild(headline)
     boxElem.appendChild(content)
     container.appendChild(boxElem)
     });
 }
+
+container.addEventListener('input' , () => {
+    saveData()
+})

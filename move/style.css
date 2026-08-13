@@ -75,6 +75,7 @@ body{
     margin: 10px;
     cursor: pointer;
     overflow: hidden;
+    resize: both;
     
 }
 .box .headline{
